@@ -30,3 +30,20 @@ jobs:
             Download `river-embed-for-feedland-${{ env.VERSION }}.zip` below — this is the installable plugin package.
 
             The "Source code (zip)" and "Source code (tar.gz)" are GitHub's raw repo checkout and include dev-only files not needed to run the plugin.
+
+  deploy-svn:
+    name: Deploy to WordPress.org SVN
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Determine version
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      - name: WordPress Plugin Deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: river-embed-for-feedland
+          VERSION: ${{ env.VERSION }}

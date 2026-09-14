@@ -29,6 +29,8 @@ git archive --format=zip --prefix=river-embed-for-feedland/ HEAD \
 
 The plugin header `Version:`, the `FEEDLAND_RIVERS_VERSION` constant (both `river-embed-for-feedland.php`), and `Stable tag:` (`readme.txt`) must be bumped together — nothing enforces this automatically.
 
+The same workflow also has a `deploy-svn` job that pushes the tagged commit to the plugin's WordPress.org SVN repo (`https://plugins.svn.wordpress.org/river-embed-for-feedland`) via `10up/action-wordpress-plugin-deploy`, using the `SVN_USERNAME`/`SVN_PASSWORD` repo secrets (the SVN password is generated separately from the account login password, in the WordPress.org profile's "Account & Security" tab). It respects `.distignore` for which dev-only files to leave out of `trunk` — kept in sync by hand with `release.yml`'s `git archive` pathspec excludes above, since the two mechanisms don't share a single exclude list.
+
 When checking a release with the WordPress Plugin Check plugin, download the `river-embed-for-feedland.zip` release *asset* specifically. GitHub also auto-attaches a "Source code (zip)" archive to every release, containing the entire unfiltered repo (`.git`-tracked dotfiles, `CLAUDE.md`, composer files, everything) under a version-suffixed folder name (`river-embed-for-feedland-0.2.1/` rather than `river-embed-for-feedland/`) — checking that one instead produces a wall of spurious `TextDomainMismatch` errors (it infers the expected text domain from the folder name) plus `hidden_files`/`application_detected`/`github_directory` warnings for files the real release zip never ships.
 
 ### Manual verification

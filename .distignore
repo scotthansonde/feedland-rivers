@@ -1,0 +1,16 @@
+.git
+.github
+.gitignore
+.gitattributes
+.distignore
+.phpcs.xml.dist
+composer.json
+composer.lock
+docker-compose.yml
+CLAUDE.md
+README.md
+vendor
+node_modules
+*.zip
+*.eml
+.DS_Store
