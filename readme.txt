@@ -37,9 +37,11 @@ Add the river anywhere with the `[feedland-rivers]` shortcode.
 * `feedland_rivers_cache_ttl` — how long a fetched river stays cached, in seconds (default 180).
 * `feedland_rivers_poll_interval` — how often the browser checks for fresh content and updates the river in place, in seconds (default 180, 0 disables). Kept equal to `feedland_rivers_cache_ttl` by default: polling faster than the river cache expires mostly just adds requests that land on cache hits, without showing anything sooner.
 * `feedland_rivers_feed_list_cache_ttl` — how long the subscribed-feeds list used to filter live updates stays cached, in seconds (default 1800).
+* `feedland_rivers_feed_list_error_cache_ttl` — how long a failed attempt to fetch the subscribed-feeds list stays cached, in seconds (default 300).
 * `feedland_rivers_live_updates_enabled` — whether the browser opens a WebSocket connection to trigger an early poll on a live update (default true).
 * `feedland_rivers_live_updates_socket_url` — the WebSocket address to connect to for a given server, or override it if the server's own homepage doesn't advertise the right one.
 * `feedland_rivers_socket_discovery_cache_ttl` — how long a discovered WebSocket address stays cached, in seconds (default 86400).
+* `feedland_rivers_socket_discovery_error_cache_ttl` — how long a failed WebSocket address discovery attempt stays cached, in seconds (default 900).
 * `feedland_rivers_favicon_url` — the favicon URL for a feed, or '' for none.
 
 == Installation ==
