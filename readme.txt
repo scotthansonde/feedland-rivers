@@ -47,7 +47,7 @@ Add the river anywhere with the `[feedland-rivers]` shortcode.
 == Installation ==
 
 1. Install and activate the plugin.
-2. Go to **Settings > River Embed** and enter the FeedLand username whose river you want to show. Optionally limit it to one category.
+2. Go to **Settings > River Embed** and enter the FeedLand username whose river you want to show. Optionally limit it to one category. You don't need to run your own FeedLand server — this defaults to feedland.com, so any FeedLand account there works.
 3. Add the `[feedland-rivers]` shortcode to a page, post or widget.
 
 == Frequently Asked Questions ==
