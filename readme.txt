@@ -66,7 +66,15 @@ Yes. Point the Template URL setting at your own HTML template, which is fetched 
 
 = Nothing shows up. =
 
-Check that the username is correct at **Settings > River Embed**, and that the account is subscribed to at least one feed — FeedLand only polls feeds that have active subscribers.
+Check that the username is correct at **Settings > River Embed**, and that the account is subscribed to at least one feed — FeedLand only polls feeds that have active subscribers. If the page says "Unable to load the river right now" and your FeedLand server is on a private network, see the next question.
+
+= "Unable to load the river right now" with a self-hosted FeedLand on a private network =
+
+For security, the plugin fetches rivers with `wp_safe_remote_get()`, which refuses hosts that resolve to loopback, private or link-local addresses (including Tailscale's `100.64.0.0/10` range). Without this, a visitor could use the site to make requests to internal services. If your FeedLand server is deliberately on such a network, allow its hostname, for example in a must-use plugin:
+
+`add_filter( 'http_request_host_is_external', function ( $is_external, $host ) { return 'feedland.example.com' === $host ? true : $is_external; }, 10, 2 );`
+
+A failed fetch is cached for 2 minutes, so delete the `feedland_rivers_*` transients or wait for them to expire before checking again. A non-standard port also needs the `http_allowed_safe_ports` filter.
 
 == Changelog ==
 
